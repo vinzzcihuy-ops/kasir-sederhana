@@ -1,0 +1,18 @@
+[project]
+name = "kasir-sederhana"
+version = "1.0.0"
+description = "Aplikasi Kasir Sederhana - Proyek 3 Logika dan Algoritma, Kelompok 3"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "flet==1.1.4",
+]
+
+[tool.flet]
+product = "Kasir Sederhana"
+company = "Kelompok 3"
+copyright = "Kelompok 3"
+org = "com.kelompok3"
+
+[tool.flet.app]
+path = "src"
