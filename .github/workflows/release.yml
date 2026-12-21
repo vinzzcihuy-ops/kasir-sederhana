@@ -1,0 +1,17 @@
+name: Rilis APK
+on:
+  push:
+    paths: [.github/workflows/release.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  rilis:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: gh run download 50801505836 -n kasir-apk -D apk
+      - run: gh release create v1.0 $(find apk -name '*.apk') --target ${{ github.sha }} --title "Kasir Sederhana v1.0" --notes "Unduh file .apk di bawah, lalu pasang di HP Android."
